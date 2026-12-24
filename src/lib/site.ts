@@ -1,5 +1,5 @@
 export const SITE_NAME = "Döküm";
-export const SOURCE_URL = "https://github.com/juuniordeveloper/dokum";
+export const SOURCE_URL = "https://github.com/juuniordeveloper/frontend-portfolyo-projeleri";
 
 /** The public address, for links in previews. Vercel provides its own; other hosts set SITE_URL. */
 export function siteUrl(): URL {

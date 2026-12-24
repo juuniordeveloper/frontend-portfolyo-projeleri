@@ -50,31 +50,45 @@ export function tokenize(question: string): Token[] {
 }
 
 /**
- * Turkish case, plural and possessive endings, on folded text. Covers "-lere", "-lerin",
- * "-de", "-den", "-i", "-sinin", "-yla" and their vowel-harmony variants.
+ * Turkish plural, possessive and case endings on folded text: "-lere", "-lerin", "-de", "-inin", "-yla".
+ * Which ones are possible depends on the last letter, and getting that right is what keeps "dünya"
+ * (world) from reading as "dün" (yesterday) plus an ending.
  */
-const SUFFIXES =
-  /^(?:l[ae]r)?(?:[iu]m[iu]z|[iu]n[iu]z|s[iu]|[iu])?(?:n?[iu]n|n?[dt][ae]n?|n?[ae]|y[iuae]|n[iu]|y?l[ae]|c[ae])?(?:ki)?$/;
+const CASE_AFTER_CONSONANT = "(?:[iu]n|[iu]|[ae]|[dt][ae]n?|l[ae]|c[ae])";
+const CASE_AFTER_VOWEL = "(?:n[iu]n|y[iu]|y[ae]|d[ae]n?|yl[ae]|c[ae])";
+const CASE_AFTER_POSSESSIVE = "(?:n[iu]n|n[iu]|n[ae]|nd[ae]n?|yl[ae]|nc[ae])";
+const TAIL_AFTER_CONSONANT = `(?:[iu]${CASE_AFTER_POSSESSIVE}|[iu](?:m[iu]z|n[iu]z|m)${CASE_AFTER_CONSONANT}?|${CASE_AFTER_CONSONANT})?`;
+const TAIL_AFTER_VOWEL = `(?:s[iu]${CASE_AFTER_POSSESSIVE}?|(?:m[iu]z|n[iu]z|m)${CASE_AFTER_CONSONANT}?|${CASE_AFTER_VOWEL})?`;
+const AFTER_CONSONANT = new RegExp(`^(?:l[ae]r)?${TAIL_AFTER_CONSONANT}(?:ki)?$`);
+const AFTER_VOWEL = new RegExp(`^(?:l[ae]r${TAIL_AFTER_CONSONANT}|${TAIL_AFTER_VOWEL})(?:ki)?$`);
+
+const endsWell = (stem: string, rest: string) => (/[aeiou]$/.test(stem) ? AFTER_VOWEL : AFTER_CONSONANT).test(rest);
 
 const SOFTENED: Record<string, string> = { p: "b", t: "d", k: "g" };
 
 /** True when `word` is `stem`, optionally carrying Turkish endings or an English plural. Both folded. */
 export function matchesStem(word: string, stem: string): boolean {
   if (word === stem) return true;
-  if (stem.length < 2 || word.length <= stem.length) return false;
+  // "ile" (with) is far more common than "il" (province) with an ending.
+  if (stem.length < 2 || word.length <= stem.length - 1 || word === "ile") return false;
   if (word.startsWith(stem)) {
     const rest = word.slice(stem.length);
-    // Short stems ("il", "ay") would swallow unrelated words such as "ilk", so they need a clean ending.
-    return SUFFIXES.test(rest) || (stem.length >= 3 && (rest === "s" || rest === "es"));
+    return endsWell(stem, rest) || (stem.length >= 3 && (rest === "s" || rest === "es"));
   }
   // category -> categories
   if (stem.length > 3 && stem.endsWith("y") && word === `${stem.slice(0, -1)}ies`) return true;
   // adet -> adedi, renk -> rengi
-  const last = stem.at(-1) ?? "";
-  const soft = SOFTENED[last];
+  const soft = SOFTENED[stem.at(-1) ?? ""];
   if (soft && stem.length >= 3) {
     const softStem = stem.slice(0, -1) + soft;
-    if (word.startsWith(softStem)) return SUFFIXES.test(word.slice(softStem.length)) && word.length > softStem.length;
+    const rest = word.slice(softStem.length);
+    if (word.startsWith(softStem) && /^[aeiu]/.test(rest)) return endsWell(softStem, rest);
+  }
+  // sehir -> sehre: the last vowel drops before an ending that starts with one.
+  if (stem.length >= 4 && /[iu][rnlz]$/.test(stem)) {
+    const short = stem.slice(0, -2) + stem.at(-1);
+    const rest = word.slice(short.length);
+    return word.startsWith(short) && /^[aeiu]/.test(rest) && endsWell(short, rest);
   }
   return false;
 }

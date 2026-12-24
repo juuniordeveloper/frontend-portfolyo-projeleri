@@ -1,9 +1,13 @@
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/plan/route";
 import type { PlanRequest } from "@/lib/plan/request";
 import { emptyPlan } from "@/lib/plan/schema";
+import { siteUrl } from "@/lib/site";
 import { allow, MemoryCounter, RedisCounter, visitorAddress } from "@/lib/server/rate-limit";
 
 const plan = { ...emptyPlan(), metric: { agg: "sum", column: "Tutar" }, dimension: { column: "Şehir", grain: null } };
@@ -45,6 +49,7 @@ beforeEach(() => {
   visitor += 1;
   reply = { status: 200, body: message(JSON.stringify({ plan })) };
   vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+  vi.stubEnv("ANTHROPIC_PROFILE", "");
   vi.stubEnv("ANTHROPIC_BASE_URL", `http://127.0.0.1:${(server.address() as AddressInfo).port}`);
   vi.stubEnv("DOKUM_DAILY_LIMIT", "1000");
   vi.spyOn(console, "error").mockImplementation(() => undefined);
@@ -113,7 +118,7 @@ describe("POST /api/plan", () => {
     ["an empty question", { ...body, question: "  " }, {}, 400],
     ["a very long question", { ...body, question: "a".repeat(301) }, {}, 400],
     ["too many columns", { ...body, columns: Array.from({ length: 101 }, () => body.columns[0]) }, {}, 400],
-    ["a huge body", { ...body, question: "a".repeat(30_000) }, {}, 413],
+    ["a huge body", { ...body, question: "a".repeat(70_000) }, {}, 413],
   ])("turns away %s before calling Claude", async (_, payload, headers, status) => {
     expect((await ask(typeof payload === "object" && Object.keys(payload).length === 0 ? body : payload, headers)).status).toBe(status);
     expect(calls).toHaveLength(0);
@@ -127,10 +132,36 @@ describe("POST /api/plan", () => {
     expect(calls.length).toBe(statuses.filter((status) => status === 200).length);
   });
 
+  it("signs in with an ant profile when there is no key", async () => {
+    const directory = mkdtempSync(path.join(tmpdir(), "dokum-"));
+    mkdirSync(path.join(directory, "configs"));
+    const credentials_path = path.join(directory, "signed-in.json");
+    writeFileSync(path.join(directory, "configs", "default.json"), JSON.stringify({ authentication: { type: "user_oauth", client_id: "test", credentials_path } }));
+    writeFileSync(credentials_path, JSON.stringify({ access_token: "from-profile", expires_at: Math.floor(Date.now() / 1000) + 3600 }), { mode: 0o600 });
+    vi.stubEnv("ANTHROPIC_CONFIG_DIR", directory);
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.stubEnv("ANTHROPIC_PROFILE", "default");
+    expect((await ask()).status).toBe(200);
+    expect(calls[0]?.headers.authorization).toBe("Bearer from-profile");
+    rmSync(directory, { recursive: true });
+  });
+
   it("is off without a key", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "");
     expect((await ask()).status).toBe(503);
     expect(calls).toHaveLength(0);
+  });
+});
+
+describe("the public address", () => {
+  it.each([
+    ["", "", "http://localhost:3000/"],
+    ["", "dokum.vercel.app", "https://dokum.vercel.app/"],
+    ["https://dokum.example", "dokum.vercel.app", "https://dokum.example/"],
+  ])("SITE_URL=%s on %s", (own, vercel, expected) => {
+    vi.stubEnv("SITE_URL", own);
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", vercel);
+    expect(siteUrl().href).toBe(expected);
   });
 });
 

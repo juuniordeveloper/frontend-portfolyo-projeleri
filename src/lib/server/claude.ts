@@ -6,9 +6,17 @@ import { planReplySchema } from "@/lib/plan/request";
 import type { Plan } from "@/lib/plan/schema";
 
 export const DEFAULT_MODEL = "claude-opus-5-6";
+/** Both tries together. The route is stopped after 30 seconds, and this leaves time to answer. */
+const DEADLINE_MS = 27_000;
+
+/** A key on a server, or on a developer's own machine the profile that `ant auth login` leaves behind. */
+function credentials(): { apiKey: string } | { profile: string } | null {
+  const { ANTHROPIC_API_KEY: apiKey, ANTHROPIC_PROFILE: profile } = process.env;
+  return apiKey ? { apiKey } : profile ? { profile } : null;
+}
 
 export function claudeEnabled(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return credentials() !== null;
 }
 
 const SYSTEM = `You turn a question about a spreadsheet into a query plan. The question can be in any language, most often Turkish or English. You see the column names and types, never the data.
@@ -31,7 +39,7 @@ Use column names exactly as given. When the columns cannot answer the question, 
 export type PlanOutcome = { ok: true; plan: Plan | null } | { ok: false; reason: "busy" | "failed" };
 
 export async function planWithClaude(request: PlanRequest, signal: AbortSignal): Promise<PlanOutcome> {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 25_000 });
+  const client = new Anthropic({ ...credentials(), maxRetries: 1, timeout: 20_000 });
   try {
     const message = await client.beta.messages.parse(
       {
@@ -44,7 +52,7 @@ export async function planWithClaude(request: PlanRequest, signal: AbortSignal):
         messages: [{ role: "user", content: JSON.stringify(request) }],
         output_config: { effort: "low", format: betaZodOutputFormat(planReplySchema) },
       },
-      { signal },
+      { signal: AbortSignal.any([signal, AbortSignal.timeout(DEADLINE_MS)]) },
     );
     if (message.stop_reason !== "end_turn" || !message.parsed_output) return { ok: false, reason: "failed" };
     return { ok: true, plan: message.parsed_output.plan };

@@ -31,13 +31,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    {
-      source: "/((?!api|duckdb|_next/static|_next/image|.*\\.(?:svg|png|ico|txt|xml|webmanifest)$).*)",
-      missing: [
-        { type: "header", key: "next-router-prefetch" },
-        { type: "header", key: "purpose", value: "prefetch" },
-      ],
-    },
-  ],
+  // Everything except scripts and the engine, which get a stricter policy in next.config.ts. Prefetched
+  // pages are included on purpose: a browser may show one later without asking again.
+  matcher: ["/((?!_next/static/|duckdb/).*)"],
 };

@@ -10,7 +10,7 @@ import { planSchema } from "./schema";
  */
 export const MAX_QUESTION = 300;
 export const MAX_REQUEST_COLUMNS = 100;
-export const MAX_REQUEST_BYTES = 24_000;
+export const MAX_REQUEST_BYTES = 60_000;
 
 export const planRequestSchema = z.strictObject({
   question: z.string().trim().min(1).max(MAX_QUESTION),

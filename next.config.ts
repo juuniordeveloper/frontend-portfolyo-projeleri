@@ -26,6 +26,8 @@ const config: NextConfig = {
   env: { NEXT_PUBLIC_ENGINE_VERSION: duckdb.version },
   headers: async () => [
     { source: "/:path*", headers: security },
+    // Other sites show this picture next to a link.
+    { source: "/opengraph-image.png", headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }] },
     {
       source: "/duckdb/:path*",
       headers: [

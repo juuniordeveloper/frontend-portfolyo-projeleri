@@ -49,6 +49,22 @@ test("sends strict security headers", async ({ request }) => {
   expect(page.headers()["x-powered-by"]).toBeUndefined();
 });
 
+test("sends them with every kind of page", async ({ request }) => {
+  for (const [path, headers] of [
+    ["/r", {}],
+    ["/yok", {}],
+    ["/yok.png", {}],
+    ["/api/yok", {}],
+    ["/", { purpose: "prefetch" }],
+    ["/_next/static/yok.js", {}],
+    ["/duckdb/yok", {}],
+  ] as const) {
+    const response = await request.get(path, { headers });
+    expect(response.headers()["content-security-policy"], path).toContain("default-src 'none'");
+    expect(response.headers()["x-content-type-options"], path).toBe("nosniff");
+  }
+});
+
 test("the page and its database worker cannot send data to another site", async ({ page, request, problems }) => {
   await openSample(page);
   const outcome = await page.evaluate(async () => {

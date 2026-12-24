@@ -133,7 +133,7 @@ add("kim, kimler, who", { type: "who" });
 add("nerede, nereden, nereye, where", { type: "where" });
 
 add(
-  `ve, ile, icin, sepet, yontem, durum, bisiklet, bike, bikes, bicycle, method, de, da, ki, mi, mu, bir, bu, su, o, olan, olarak, var, vardi, goster, gosterir, listele, ver, bana, bul, hesapla, karsilastir,
+  `ve, ile, icin, peki, acaba, lutfen, yani, simdi, sepet, yontem, durum, bisiklet, bike, bikes, bicycle, method, de, da, ki, mi, mu, bir, bu, su, o, olan, olarak, var, vardi, goster, gosterir, listele, ver, bana, bul, hesapla, karsilastir,
    karsilastirma, nedir, neler, nasil, kadar, olmus, oldu, oluyor, yapilmis, yapildi, yapiliyor, yapilan, yaptik, yapmisiz, yapiyoruz, aldik, almisiz, aliyoruz, gelmis, geldi, geliyor, gelen, verilmis, verildi,
    veriliyor, verilen, alinmis, alindi, alinan, alan, edilmis, edildi, edilen, gore, gun icinde, tum, butun, hepsi, genel, grafik, grafigi, deger, degeri,
    ya, veya, ama, sadece, yalnizca, en, daha, cok, siralama, sirala, siralamasi, kacta, icinde, boyunca, itibariyla, adet, tane, tl, lira, dakika, km, ait,

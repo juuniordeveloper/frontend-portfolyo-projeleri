@@ -56,6 +56,7 @@ const ordersCases: [question: string, plan: string][] = [
   ["Geçen ay ne kadar sattık?", "sum(Tutar) [calendar -1 month]"],
   ["geçen ay en çok hangi şehre satmışız", "sum(Tutar) by Şehir [calendar -1 month]"],
   ["bu yıl aylara göre ne kadar kazandık?", "sum(Tutar) by Tarih/month [calendar 0 year]"],
+  ["Peki en çok ne satmışız?", "sum(Tutar) by Ürün"],
   ["Hangi gün hangi saat yoğun?", "count() by Tarih/weekday x Tarih/hour"],
   ["Hangi gün en yoğun?", "count() by Tarih/weekday"],
   ["Saat kaçta en çok sipariş geliyor?", "count() by Tarih/hour"],

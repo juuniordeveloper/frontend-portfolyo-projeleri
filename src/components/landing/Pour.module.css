@@ -1,0 +1,143 @@
+/* Continuous printer paper: green bands, and a strip of sprocket holes down each side. */
+.paper {
+  --holes: 26px;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-width: 0;
+  padding: 1.25rem calc(var(--holes) + 1.25rem) 1rem;
+  background: repeating-linear-gradient(var(--sheet) 0 36px, var(--band-soft) 36px 72px);
+  border-block: 1px dashed var(--line);
+  border-inline: 1px solid var(--line);
+}
+
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--holes);
+  background: radial-gradient(circle, var(--desk) 0 4.5px, var(--line) 5px 5.5px, transparent 6px) 50% 6px / 100% 24px repeat-y var(--sheet);
+}
+
+.paper::before {
+  left: 0;
+  border-right: 1px dashed var(--line);
+}
+
+.paper::after {
+  right: 0;
+  border-left: 1px dashed var(--line);
+}
+
+.questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.questions button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.questions button:hover {
+  border-color: var(--action);
+}
+
+.questions button[aria-pressed="true"] {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.answer {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.stage {
+  position: relative;
+  min-height: 19rem;
+  margin-top: 1rem;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--series-1);
+}
+
+.labels span {
+  position: absolute;
+  padding: 0 0.35em;
+  border-radius: 2px;
+  font-size: 0.8125rem;
+  font-stretch: 90%;
+  line-height: 1.35;
+  color: var(--ink-2);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.labels[data-ready="true"] span {
+  opacity: 1;
+  transition: opacity 0.35s 0.7s;
+}
+
+@starting-style {
+  .labels[data-ready="true"] span {
+    opacity: 0;
+  }
+}
+
+.labels span[data-axis="bottom"] {
+  translate: -50% -100%;
+}
+
+.labels span[data-axis="left"] {
+  translate: 0 -50%;
+}
+
+.labels span[data-slanted="true"] {
+  translate: calc(-50% - 2px) -100%;
+  font-size: 0.6875rem;
+  font-stretch: 75%;
+}
+
+.labels span[data-winner="true"] {
+  background: var(--marker);
+  color: var(--on-marker);
+  font-weight: 650;
+}
+
+.paper figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 40rem) {
+  .paper {
+    --holes: 18px;
+    padding-inline: calc(var(--holes) + 0.6rem);
+  }
+  .paper::before,
+  .paper::after {
+    background-image: radial-gradient(circle, var(--desk) 0 3.5px, var(--line) 4px 4.5px, transparent 5px);
+  }
+  .stage {
+    min-height: 17rem;
+  }
+}

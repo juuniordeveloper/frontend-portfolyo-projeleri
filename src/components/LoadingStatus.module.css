@@ -1,0 +1,42 @@
+.status {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: start;
+}
+
+.status strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status small {
+  color: var(--ink-2);
+}
+
+.track {
+  overflow: hidden;
+  height: 10px;
+  margin-top: 0.25rem;
+  border-radius: 2px;
+  background: var(--band);
+}
+
+.track div {
+  height: 100%;
+  background: var(--action);
+  transition: width 0.2s;
+}
+
+/* The engine gives no progress while it reads a file, so the bar only shows that work goes on. */
+.track[data-waiting="true"] div {
+  background: repeating-linear-gradient(90deg, var(--action) 0 12px, color-mix(in oklab, var(--action), var(--band) 45%) 12px 24px);
+  animation: feed 0.6s linear infinite;
+}
+
+@keyframes feed {
+  to {
+    background-position-x: 24px;
+  }
+}

@@ -1,0 +1,33 @@
+.editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.6rem 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--grid);
+  background: var(--band-soft);
+}
+
+.field {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.field select {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--axis);
+  border-radius: 5px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+@media (pointer: coarse) {
+  .field select {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+}

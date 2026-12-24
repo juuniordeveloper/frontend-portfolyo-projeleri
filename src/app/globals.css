@@ -1,0 +1,194 @@
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+/*
+ * "Döküm" is Turkish for a printout, and for pouring. The look comes from the striped green paper
+ * that line printers used to fill: green bands carry questions and table rows, white carries answers,
+ * and a yellow highlighter marks whatever the person picked out.
+ */
+:root {
+  color-scheme: light;
+  --desk: #f1f7f2;
+  --sheet: #ffffff;
+  --band: #dff0e4;
+  --band-soft: #edf6ef;
+  --line: #c4d9ca;
+  --ink: #14301f;
+  --ink-2: #4a6456;
+  --action: #0b7a4b;
+  --action-hover: #086039;
+  --on-action: #ffffff;
+  --marker: #ffe04a;
+  --on-marker: #14301f;
+  --problem: #a3271c;
+  --problem-wash: #fdeeea;
+  --shadow: 0 12px 32px rgb(20 48 31 / 0.16);
+
+  --series-1: #0b7a4b;
+  --series-2: #e8871e;
+  --series-3: #2f6fd0;
+  --series-4: #c2417c;
+  --series-5: #7a9a00;
+  --series-6: #6b4bc4;
+  --grid: #e3ece5;
+  --axis: #b3c7b9;
+  --heat-low: #e6f3ea;
+  --heat-high: #065c37;
+
+  --font: "Mona Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --desk: #0f1b16;
+    --sheet: #16241e;
+    --band: #203a2e;
+    --band-soft: #1a2d24;
+    --line: #33503f;
+    --ink: #e6f2ea;
+    --ink-2: #a3bbae;
+    --action: #3dbb84;
+    --action-hover: #5bd09c;
+    --on-action: #07150e;
+    --marker: #f3d63f;
+    --on-marker: #14301f;
+    --problem: #ff9c8a;
+    --problem-wash: #3a211c;
+    --shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+    --series-1: #1fa56c;
+    --series-2: #e76624;
+    --series-3: #338ced;
+    --series-4: #e24d8b;
+    --series-5: #a08a00;
+    --series-6: #9887ef;
+    --grid: #25392f;
+    --axis: #456353;
+    --heat-low: #1c3127;
+    --heat-high: #5fe3a8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #0f1b16;
+  --sheet: #16241e;
+  --band: #203a2e;
+  --band-soft: #1a2d24;
+  --line: #33503f;
+  --ink: #e6f2ea;
+  --ink-2: #a3bbae;
+  --action: #3dbb84;
+  --action-hover: #5bd09c;
+  --on-action: #07150e;
+  --marker: #f3d63f;
+  --on-marker: #14301f;
+  --problem: #ff9c8a;
+  --problem-wash: #3a211c;
+  --shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+  --series-1: #1fa56c;
+  --series-2: #e76624;
+  --series-3: #338ced;
+  --series-4: #e24d8b;
+  --series-5: #a08a00;
+  --series-6: #9887ef;
+  --grid: #25392f;
+  --axis: #456353;
+  --heat-low: #1c3127;
+  --heat-high: #5fe3a8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 11rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --desk: #ffffff;
+  }
+}

@@ -1,0 +1,267 @@
+.main {
+  display: grid;
+  gap: clamp(4rem, 9vw, 7.5rem);
+  padding: 0.5rem var(--gutter) 5rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  min-height: min(46rem, calc(100dvh - 5.5rem));
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: 1.5rem;
+}
+
+.intro h1 {
+  max-width: 8ch;
+  font-size: clamp(2.75rem, 5.6vw, 5rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.drop {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  max-width: 34rem;
+  min-height: 6.75rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed color-mix(in oklab, var(--action), var(--desk) 45%);
+  border-radius: 10px;
+  background: var(--sheet);
+  transition: background-color 0.15s;
+}
+
+.drop[data-dragging="true"] {
+  border-style: solid;
+  border-color: var(--action);
+  background: var(--band);
+}
+
+.drop > [role="status"] {
+  grid-column: 1 / -1;
+}
+
+.dropTitle {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.formats {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.problem {
+  max-width: 34rem;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  background: var(--problem-wash);
+  color: var(--problem);
+}
+
+.samples {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 34rem;
+}
+
+.samples > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.samples button {
+  display: grid;
+  flex: 1 1 13rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--band);
+  text-align: start;
+  line-height: 1.35;
+}
+
+.samples button:hover:not(:disabled) {
+  border-color: var(--action);
+}
+
+.samples button:disabled {
+  opacity: 0.6;
+}
+
+.samples button span {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.samples small {
+  color: var(--ink-2);
+}
+
+.files,
+.privacy {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 2rem clamp(2rem, 4vw, 4rem);
+}
+
+.files h2,
+.privacy h2 {
+  max-width: 14ch;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.files p,
+.privacy p {
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.files table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.files th {
+  padding: 0 1rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: start;
+}
+
+.files td {
+  padding: 0.85rem 1rem;
+}
+
+.files td:nth-child(-n + 2) {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  font-stretch: 92%;
+  white-space: nowrap;
+}
+
+.files td:first-child {
+  color: var(--ink-2);
+}
+
+.files td[data-changed="true"] {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, currentColor, transparent 45%);
+  text-decoration-thickness: 1px;
+}
+
+.files tbody tr:nth-child(odd) {
+  background: var(--band);
+}
+
+.files mark {
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+  background: var(--marker);
+  color: var(--on-marker);
+}
+
+.privacy pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid var(--action);
+  background: var(--sheet);
+  font: 0.9375rem/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem var(--gutter) 2.5rem;
+  background: var(--band);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 62rem) {
+  .hero,
+  .files,
+  .privacy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    min-height: 0;
+    padding-top: 1.5rem;
+  }
+  .intro h1 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .files table,
+  .files tbody,
+  .files tr {
+    display: block;
+  }
+  .files thead {
+    display: none;
+  }
+  .files tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+    padding: 0.85rem 1rem;
+  }
+  .files td {
+    padding: 0;
+  }
+  .files td:last-child {
+    flex-basis: 100%;
+    color: var(--ink-2);
+  }
+}
+
+/* Nothing can be dropped with a finger. */
+@media (pointer: coarse) {
+  .drop {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 0.6rem;
+    border-style: solid;
+    border-width: 1px;
+  }
+  .drop button {
+    min-height: 3rem;
+  }
+  .dropTitle {
+    display: none;
+  }
+}

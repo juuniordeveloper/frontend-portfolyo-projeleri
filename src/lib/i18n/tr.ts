@@ -40,7 +40,10 @@ const problems: Record<ImportProblem, string> = {
 export const tr = {
   locale: "tr-TR",
   name: "Türkçe",
-  meta: { title: "Döküm" },
+  meta: {
+    title: "Döküm: tablona soru sor",
+    description: "Excel ya da CSV dosyanı bırak, sorunu yaz, cevabı grafiğiyle gör. Bir milyon satır tarayıcında açılır, dosyan bilgisayarından çıkmaz.",
+  },
   header: {
     home: "Döküm, ana sayfa",
     language: "Dil",
@@ -65,8 +68,9 @@ export const tr = {
     samplesNote: "Örnek veriler uydurmadır ve tarayıcında üretilir.",
     pour: {
       label: "Aynı 2.000 sipariş, üç farklı soru",
+      count: (count: string) => `${count} sipariş`,
       questions: ["En çok hangi şehir satıyor?", "Aylara göre nasıl gidiyor?", "Hangi gün, hangi saat yoğun?"],
-      note: "Her kare bir sipariş. Soruyu değiştir, kareler yeni cevaba dökülsün.",
+      note: "Her kare uydurma bir sipariş. Soruyu değiştir, aynı 2.000 kare yeni cevaba dökülsün.",
       aria: "Sipariş kareleri seçilen soruya göre dizilir",
     },
     files: {
@@ -74,6 +78,7 @@ export const tr = {
       lead: "Muhasebe programından çıkan dosyayı önce temizlemene gerek yok.",
       before: "Dosyada",
       after: "Döküm'de",
+      what: "Ne değişti",
       rows: [
         { before: "1.234,56 ₺", after: "1234,56", what: "Virgüllü tutarlar sayı olur, toplanır" },
         { before: "03.02.2026", after: "3 Şubat 2026", what: "Gün önce gelir, ay ile karışmaz" },
@@ -99,7 +104,7 @@ export const tr = {
   },
   problems,
   notes: {
-    title: "Dosya okunurken",
+    title: "Dosya okunurken yapılanlar",
     encoding: (encoding: string) => `Harfler ${encoding} kodlamasından çevrildi.`,
     unreadable: (column: string, count: string) => `"${column}" sütununda ${count} hücre okunamadı ve boş sayıldı.`,
     skippedRows: (count: string) => `Sütun sayısı tutmayan ${count} satır atlandı.`,
@@ -109,6 +114,7 @@ export const tr = {
     dismiss: "Notları kapat",
   },
   workspace: {
+    rows: (rows: string) => `${rows} satır`,
     rowsColumns: (rows: string, columns: number) => `${rows} satır, ${columns} sütun`,
     sampleBadge: "Örnek veri",
     ask: "Verine bir soru sor",
@@ -174,8 +180,8 @@ export const tr = {
     none: "Yok",
     rowsMetric: "Satır sayısı",
     charts: { auto: "Otomatik", number: "Sayı", bar: "Çubuk", column: "Sütun", line: "Çizgi", heatmap: "Isı haritası", table: "Tablo" },
-    limited: (shown: string, all: string) => `${all} gruptan ${shown} tanesi gösteriliyor`,
-    seriesLimited: (shown: string, all: string) => `${all} seriden en büyük ${shown} tanesi`,
+    limited: (shown: string, all: string) => `${all} gruptan ${shown} tanesi gösteriliyor.`,
+    seriesLimited: (shown: string, all: string) => `${all} seriden en büyük ${shown} tanesi gösteriliyor.`,
     partial: (label: string) => `${label} henüz bitmedi, değeri artabilir.`,
     anchorNote: (date: string) => `Dönemler dosyadaki son tarihe göre: ${date}.`,
     filterBy: (label: string) => `${label} ile süz`,
@@ -199,7 +205,7 @@ export const tr = {
   describe: {
     aggregations,
     grains,
-    metric: (aggregation: string, column: string) => `${column}, ${aggregation.toLocaleLowerCase("tr")}`,
+    metric: (aggregation: string, column: string) => `${aggregation} ${column}`,
     count: "Satır sayısı",
     distinctOf: (column: string) => `Farklı ${column} sayısı`,
     share: "yüzde payı",
@@ -219,7 +225,7 @@ export const tr = {
     from: (date: string) => `${date} sonrası`,
     until: (date: string) => `${date} dahil öncesi`,
     lastN: (count: number, unit: Grain) => `Son ${count} ${grains[unit].toLocaleLowerCase("tr")}`,
-    axis: (measure: string, by: string) => `${by} kırılımında ${measure}`,
+    axis: (measure: string, by: string) => `${by} bazında ${measure.charAt(0).toLocaleLowerCase("tr")}${measure.slice(1)}`,
     andMore: (count: number) => `ve ${count} değer daha`,
   },
   suggest: {
@@ -264,7 +270,8 @@ export const tr = {
     from: (source: string, rows: string) => `${source}, ${rows} satır`,
     created: (date: string) => `${date} tarihinde hazırlandı`,
     sample: "Bu rapor uydurma örnek veriden hazırlandı.",
-    broken: "Bu bağlantı açılamıyor. Eksik kopyalanmış olabilir; gönderenden bağlantının tamamını iste.",
+    brokenTitle: "Bu bağlantı açılamıyor",
+    broken: "Eksik kopyalanmış olabilir; gönderenden bağlantının tamamını iste.",
     own: "Kendi dosyanla dene",
     loading: "Rapor açılıyor",
     print: "Yazdır",

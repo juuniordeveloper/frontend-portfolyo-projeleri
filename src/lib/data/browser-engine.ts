@@ -6,13 +6,13 @@ const BASE = `/duckdb/${process.env.NEXT_PUBLIC_ENGINE_VERSION}`;
 const ENGINE_BYTES = 36_000_000;
 
 let engine: Promise<Engine> | null = null;
-const listeners = new Set<(share: number) => void>();
+const listeners = new Set<() => void>();
 let progress = 0;
 
-/** Reports how much of the engine has arrived, from 0 to 1. */
-export function onEngineProgress(listener: (share: number) => void): () => void {
+/** How much of the engine has arrived, from 0 to 1. */
+export const engineProgress = () => progress;
+export function subscribeToEngine(listener: () => void): () => void {
   listeners.add(listener);
-  listener(progress);
   return () => listeners.delete(listener);
 }
 
@@ -32,7 +32,7 @@ async function start(): Promise<Engine> {
   try {
     await db.instantiate(`${BASE}/duckdb-eh.wasm`, null, (loaded) => {
       progress = Math.min(1, loaded.bytesLoaded / ENGINE_BYTES);
-      for (const listener of listeners) listener(progress);
+      for (const listener of listeners) listener();
     });
     await db.open({ query: { castBigIntToDouble: true } });
   } catch (error) {

@@ -27,7 +27,8 @@ export function suggest(dataset: Dataset, t: Messages): Suggestion[] {
   const measures = columns.filter((column) => column.role === "measure");
   const main = mainMeasure(columns);
   const time = columns.find((column) => column.role === "time" && column.max !== null && column.min !== null) ?? null;
-  const average = measures.find((column) => defaultAggregation(column) === "avg") ?? null;
+  // The last one: outcomes such as a duration or a score tend to come after the things that explain them.
+  const average = measures.findLast((column) => defaultAggregation(column) === "avg") ?? null;
 
   const metric: Metric = main ? { agg: "sum", column: main.name } : { agg: "count", column: null };
   const name = main ? main.name : t.describe.count.toLocaleLowerCase(t.locale);
@@ -80,5 +81,22 @@ export function suggest(dataset: Dataset, t: Messages): Suggestion[] {
     if (!entry || seen.has(entry.question)) return false;
     seen.add(entry.question);
     return true;
-  });
+  }).map((entry) => ({ ...entry, question: capital(entry.question, t) }));
+}
+
+const capital = (text: string, t: Messages) => text.charAt(0).toLocaleUpperCase(t.locale) + text.slice(1);
+
+/** The plainest question about one column, for people who start from the list of columns. */
+export function suggestFor(column: ColumnMeta, dataset: Dataset, t: Messages): Suggestion {
+  const main = mainMeasure(dataset.columns);
+  const metric: Metric = main && main !== column ? { agg: "sum", column: main.name } : { agg: "count", column: null };
+  const name = main && main !== column ? main.name : t.describe.count.toLocaleLowerCase(t.locale);
+  switch (column.role) {
+    case "measure":
+      return { question: t.suggest.distribution(column.name), plan: { ...emptyPlan(), dimension: { column: column.name, grain: null } } };
+    case "id":
+      return { question: t.describe.distinctOf(column.name), plan: { ...emptyPlan(), metric: { agg: "distinct", column: column.name } } };
+    default:
+      return { question: capital(t.suggest.top(name, column.name), t), plan: { ...emptyPlan(), metric, dimension: { column: column.name, grain: null } } };
+  }
 }

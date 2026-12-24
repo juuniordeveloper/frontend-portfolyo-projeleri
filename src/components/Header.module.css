@@ -1,0 +1,59 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  min-height: 4rem;
+  padding: 0.6rem var(--gutter);
+}
+
+.logo {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-stretch: 122%;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.middle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.middle:empty {
+  display: none;
+}
+
+.tools {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.source {
+  padding: 0.4rem 0.25rem;
+  font-size: 0.9375rem;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 48rem) {
+  .header {
+    flex-wrap: wrap;
+  }
+  .middle {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .source {
+    display: none;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+}

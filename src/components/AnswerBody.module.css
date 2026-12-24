@@ -1,0 +1,175 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--sheet);
+}
+
+/* The question is printed on the green band, the answer on the white below it. */
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.35rem 0.5rem 0.35rem 1.25rem;
+  border-radius: 3px 3px 0 0;
+  background: var(--band);
+}
+
+.question h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.result {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.25rem 0.75rem;
+  transition: opacity 0.15s;
+}
+
+.result[data-busy="true"] {
+  opacity: 0.5;
+}
+
+.waiting {
+  flex: 1;
+  min-height: 20rem;
+  margin: 1rem 1.25rem;
+  background: repeating-linear-gradient(var(--sheet) 0 24px, var(--band-soft) 24px 48px);
+}
+
+.words {
+  margin-bottom: 0.75rem;
+}
+
+.lead {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-stretch: 106%;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.number {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.rest {
+  margin-top: 0.25rem;
+  color: var(--ink-2);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.filters li {
+  padding: 0.05rem 0.45rem;
+  border-radius: 2px;
+  background: var(--marker);
+  color: var(--on-marker);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.axis {
+  margin-bottom: 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.notes,
+.notice {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.notes {
+  margin-top: 0.75rem;
+}
+
+.notice {
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--grid);
+  color: var(--ink);
+}
+
+.problem {
+  flex: 1;
+  padding: 1.5rem 1.25rem;
+  color: var(--problem);
+}
+
+.sql {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.sql pre {
+  overflow: auto;
+  width: 100%;
+  max-height: 22rem;
+  margin: 0;
+  padding: 1rem;
+  background: var(--band-soft);
+  font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.5rem 1.25rem 0.75rem;
+}
+
+.edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--ink-2);
+}
+
+.edit:hover,
+.edit[aria-expanded="true"] {
+  color: var(--ink);
+}
+
+.origin {
+  margin-inline-start: auto;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+@media print {
+  .card {
+    break-inside: avoid;
+  }
+  .footer {
+    display: none;
+  }
+}

@@ -1,0 +1,94 @@
+.dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.dialog::backdrop {
+  background: rgb(10 26 18 / 0.45);
+}
+
+.content {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.head h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.2;
+}
+
+.dialog pre {
+  overflow: auto;
+  max-height: 20rem;
+  margin: 0;
+  padding: 1rem;
+  background: var(--band-soft);
+  font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 550;
+}
+
+.field input {
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  background: var(--sheet);
+  font-weight: 400;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.7rem;
+  align-items: center;
+  font-weight: 550;
+}
+
+.check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--action);
+}
+
+.check small {
+  grid-column: 2;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.quiet {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.failed {
+  color: var(--problem);
+}

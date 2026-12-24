@@ -23,7 +23,10 @@ const grains: Record<Grain, string> = {
 export const en: Messages = {
   locale: "en-GB",
   name: "English",
-  meta: { title: "Döküm" },
+  meta: {
+    title: "Döküm: ask your spreadsheet",
+    description: "Drop an Excel or CSV file, type a question and see the answer with its chart. A million rows open in your browser, and the file never leaves your computer.",
+  },
   header: {
     home: "Döküm, home page",
     language: "Language",
@@ -48,8 +51,9 @@ export const en: Messages = {
     samplesNote: "The example data is made up and generated in your browser.",
     pour: {
       label: "The same 2,000 orders, three questions",
+      count: (count) => `${count} orders`,
       questions: ["Which city sells the most?", "How is it going by month?", "Which day and hour are busy?"],
-      note: "Each square is an order. Change the question and the squares pour into the new answer.",
+      note: "Each square is a made-up order. Change the question and the same 2,000 squares pour into the new answer.",
       aria: "Order squares arrange themselves by the chosen question",
     },
     files: {
@@ -57,6 +61,7 @@ export const en: Messages = {
       lead: "No need to clean up the export from your accounting software first.",
       before: "In the file",
       after: "In Döküm",
+      what: "What changed",
       rows: [
         { before: "1.234,56 ₺", after: "1,234.56", what: "Decimal commas become numbers you can add up" },
         { before: "03.02.2026", after: "3 February 2026", what: "The day comes first and is not taken for a month" },
@@ -100,6 +105,7 @@ export const en: Messages = {
     dismiss: "Close notes",
   },
   workspace: {
+    rows: (rows) => `${rows} rows`,
     rowsColumns: (rows, columns) => `${rows} rows, ${columns} columns`,
     sampleBadge: "Example data",
     ask: "Ask your data a question",
@@ -165,8 +171,8 @@ export const en: Messages = {
     none: "None",
     rowsMetric: "Row count",
     charts: { auto: "Automatic", number: "Number", bar: "Bars", column: "Columns", line: "Line", heatmap: "Heatmap", table: "Table" },
-    limited: (shown, all) => `Showing ${shown} of ${all} groups`,
-    seriesLimited: (shown, all) => `The largest ${shown} of ${all} series`,
+    limited: (shown, all) => `Showing ${shown} of ${all} groups.`,
+    seriesLimited: (shown, all) => `Showing the largest ${shown} of ${all} series.`,
     partial: (label) => `${label} is not over yet, so its value may still grow.`,
     anchorNote: (date) => `Periods are counted from the last date in the file: ${date}.`,
     filterBy: (label) => `Filter by ${label}`,
@@ -190,7 +196,7 @@ export const en: Messages = {
   describe: {
     aggregations,
     grains,
-    metric: (aggregation, column) => `${column}, ${aggregation.toLowerCase()}`,
+    metric: (aggregation, column) => `${aggregation} ${column}`,
     count: "Row count",
     distinctOf: (column) => `Different values of ${column}`,
     share: "share",
@@ -255,7 +261,8 @@ export const en: Messages = {
     from: (source, rows) => `${source}, ${rows} rows`,
     created: (date) => `Made on ${date}`,
     sample: "This report was made from made-up example data.",
-    broken: "This link cannot be opened. Part of it may be missing; ask the sender for the whole link.",
+    brokenTitle: "This link cannot be opened",
+    broken: "Part of it may be missing; ask the sender for the whole link.",
     own: "Try it with your own file",
     loading: "Opening the report",
     print: "Print",

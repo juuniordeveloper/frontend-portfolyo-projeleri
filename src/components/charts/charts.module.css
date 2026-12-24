@@ -1,0 +1,236 @@
+.frame {
+  position: relative;
+  width: 100%;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+  font-family: var(--font);
+  touch-action: pan-y;
+}
+
+.tick {
+  fill: var(--ink-2);
+  font-size: 12px;
+  font-stretch: 90%;
+}
+
+.name {
+  fill: var(--ink);
+  font-size: 13px;
+  font-stretch: 92%;
+}
+
+.value {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 90%;
+}
+
+.grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.axis {
+  stroke: var(--axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.mark {
+  fill: var(--series-1);
+  transition:
+    fill-opacity 0.15s,
+    d 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dim {
+  fill-opacity: 0.28;
+}
+
+.pickable {
+  cursor: pointer;
+  outline: none;
+}
+
+.pickable:hover .mark,
+.hovered .mark {
+  fill: color-mix(in oklab, var(--series-1), var(--ink) 25%);
+}
+
+.pickable:focus-visible .hit {
+  stroke: var(--action);
+  stroke-width: 2;
+}
+
+.hit {
+  fill: transparent;
+}
+
+/* The highlighter: a stripe behind the picked name, as on paper. */
+.picked {
+  fill: var(--marker);
+}
+
+.pickedName {
+  fill: var(--on-marker);
+  font-weight: 600;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.unfinished {
+  stroke-opacity: 0.4;
+}
+
+.wash {
+  fill: var(--series-1);
+  fill-opacity: 0.1;
+}
+
+.cross {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.dot {
+  stroke: var(--sheet);
+  stroke-width: 2;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.scale i {
+  width: 9rem;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(in oklab 90deg, var(--heat-low), var(--heat-high));
+}
+
+.tip {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 0.15rem;
+  max-width: 18rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--sheet);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+}
+
+.tip strong {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tipRow i {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--sheet), transparent 60%);
+}
+
+.tipRow b {
+  font-weight: 650;
+}
+
+.tipRow span {
+  opacity: 0.8;
+}
+
+.tableWrap {
+  max-height: 22rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-stretch: 92%;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  background: var(--sheet);
+  box-shadow: inset 0 -1px var(--line);
+  font-weight: 600;
+  text-align: start;
+}
+
+.table th,
+.table td {
+  padding: 0.4rem 0.75rem;
+}
+
+.table .numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tbody tr:nth-child(6n + 1),
+.table tbody tr:nth-child(6n + 2),
+.table tbody tr:nth-child(6n + 3) {
+  background: var(--band-soft);
+}
+
+@media (forced-colors: active) {
+  .mark {
+    fill: CanvasText;
+  }
+  .dim {
+    fill: GrayText;
+  }
+}

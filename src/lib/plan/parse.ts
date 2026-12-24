@@ -270,7 +270,10 @@ export function parseQuestion(question: string, dataset: Pick<Dataset, "columns"
   const numbers = mentioned.filter(({ item }) => item.column.kind === "number");
   for (const entry of mentioned) {
     const { column } = entry.item;
-    const previous = isStop(items[entry.index - 1]) ? items[entry.index - 2] : items[entry.index - 1];
+    // Skips filler: "different values of order number".
+    let before = entry.index - 1;
+    while (isStop(items[before])) before -= 1;
+    const previous = items[before];
     const counted = previous?.type === "meaning" && previous.meaning.type === "agg" ? previous.meaning.agg : null;
     if (counted === "distinct" || (counted === "count" && isGrouping(column) && !markedAsGroup(entry))) {
       distinctOf ??= column;

@@ -89,7 +89,17 @@ export async function allow(counter: Counter, visitor: string, limits: Limits, n
  */
 export function visitorAddress(headers: Headers): string {
   const forwarded = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
-  return (headers.get("x-real-ip")?.trim() || forwarded || "unknown").slice(0, 64);
+  return network(forwarded || headers.get("x-real-ip")?.trim() || "unknown").slice(0, 64);
+}
+
+/** One home connection owns a whole /64 of IPv6 addresses, so those count as one visitor. */
+function network(address: string): string {
+  if (!address.includes(":") || address.includes(".")) return address;
+  const [head = "", tail = ""] = address.toLowerCase().split("::");
+  const left = head.split(":").filter(Boolean);
+  const right = tail.split(":").filter(Boolean);
+  const groups = address.includes("::") ? [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":")}::/64`;
 }
 
 function positive(value: string | undefined, fallback: number): number {

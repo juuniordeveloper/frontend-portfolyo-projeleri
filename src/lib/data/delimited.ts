@@ -146,7 +146,7 @@ export function toCsv(rows: readonly (readonly (string | number | null)[])[], de
       row
         .map((cell) => {
           const text = cell === null ? "" : String(cell);
-          return /["\n\r,;\t]/.test(text) || text !== text.trim() ? `"${text.replaceAll('"', '""')}"` : text;
+          return text.includes(delimiter) || /["\n\r\t]/.test(text) || text !== text.trim() ? `"${text.replaceAll('"', '""')}"` : text;
         })
         .join(delimiter),
     )

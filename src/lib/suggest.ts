@@ -71,7 +71,7 @@ export function suggest(dataset: Dataset, t: Messages): Suggestion[] {
       });
     }
   }
-  if (third) list.push({ question: t.suggest.share(third.name), plan: plan({ dimension: by(third), transform: "share" }) });
+  if (third) list.push({ question: t.suggest.share(name, third.name), plan: plan({ dimension: by(third), transform: "share" }) });
   if (main) list.push({ question: t.suggest.distribution(main.name), plan: { ...emptyPlan(), dimension: by(main) } });
   if (main) list.push({ question: t.suggest.total(main.name), plan: plan({}) });
   list.push({ question: t.suggest.count, plan: emptyPlan() });

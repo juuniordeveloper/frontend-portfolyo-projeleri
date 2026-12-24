@@ -11,6 +11,8 @@ const MAX_ENCODED = 400_000;
 const MAX_DECODED = 4_000_000;
 export const LONG_LINK = 8000;
 
+/** Within a few thousand years of today. Dates further out make the browser's own formatting throw. */
+const moment = z.number().min(-1e14).max(2.6e14);
 const key = z.union([z.string().max(1000), z.number(), z.null()]);
 const axis = z
   .object({ kind: z.enum(["time", "cycle", "bin", "number", "category"]), grain: z.enum(GRAINS).nullable(), step: z.number().positive().nullable() })
@@ -29,15 +31,17 @@ const cardSchema = z.object({
   total: z.number().nullable(),
   groups: z.number(),
   partial: z.boolean(),
-  anchor: z.number().nullable(),
-});
+  anchor: moment.nullable(),
+}).refine(({ axis: across, seriesAxis, points }) =>
+  points.every(([k, s]) => (across?.kind !== "time" || moment.safeParse(k).success) && (seriesAxis?.kind !== "time" || moment.safeParse(s).success)),
+);
 
 const reportSchema = z.object({
   v: z.literal(1),
   title: z.string().max(200),
   source: z.string().max(300),
   rows: z.number().int().nonnegative(),
-  created: z.number(),
+  created: moment,
   sample: z.boolean(),
   cards: z.array(cardSchema).min(1).max(30),
 });

@@ -80,7 +80,7 @@ To switch Claude on, add these to the project and deploy again:
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Shares the limits between server instances. Without it each instance counts on its own. |
 | `DOKUM_MODEL` | Another Claude model. The default needs 30-day data retention on the Anthropic account. |
 
-Any other host that runs Node.js works too: `npm run build`, then `npm start`. Set `SITE_URL`, serve it over HTTPS (the engine is sent compressed with Brotli, which browsers accept only there) and put it behind a proxy that sets `X-Forwarded-For`, because the limits per visitor rely on it.
+Any other host that runs Node.js works too: set `SITE_URL`, then `npm run build` and `npm start`. Serve it over HTTPS (the engine is sent compressed with Brotli, which browsers accept only there) and put it behind a proxy that sets `X-Forwarded-For`, because the limits per visitor rely on it.
 
 ## Security
 

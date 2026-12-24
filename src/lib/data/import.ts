@@ -57,14 +57,13 @@ export async function importFile(engine: Engine, file: File, options: ImportOpti
   } else {
     const encoding = detectEncoding(head, head.length === file.size);
     text = new TextDecoder(encoding).decode(head);
-    if (encoding === "utf-8" && !text.includes("\0")) await engine.registerFile(FILE, file);
-    else if (encoding !== "utf-8") {
-      const whole = new TextDecoder(encoding).decode(await file.arrayBuffer());
-      await engine.registerText(FILE, whole);
-      notes.push({ type: "encoding", encoding });
-    }
     // Binary files (images, PDFs) decode to something, but never without control characters.
     if (/[\0-\x08\x0e-\x1a]/.test(text)) throw new ImportError("notATable");
+    if (encoding === "utf-8") await engine.registerFile(FILE, file);
+    else {
+      await engine.registerText(FILE, new TextDecoder(encoding).decode(await file.arrayBuffer()));
+      notes.push({ type: "encoding", encoding });
+    }
   }
 
   try {

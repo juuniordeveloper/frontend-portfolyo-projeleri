@@ -59,7 +59,8 @@ export function BarChart({ answer, t, selected = [], onPick }: ChartProps) {
                     role: "button",
                     tabIndex: 0,
                     "aria-pressed": picked,
-                    "aria-label": `${t.card.filterBy(label)}, ${valueText(point.v, answer, t)}`,
+                    // Starts with what is written on the bar, so that saying it out loud finds the button.
+                    "aria-label": t.card.filterBy(`${label} ${texts[index]}`),
                     onClick: () => onPick(point.k),
                     onKeyDown: (event) => {
                       if (event.key === "Enter" || event.key === " ") {
@@ -76,7 +77,7 @@ export function BarChart({ answer, t, selected = [], onPick }: ChartProps) {
                   {picked && <rect className={styles.picked} x={0} y={index * ROW + 5} width={shownLabel.length * CHAR + 10} height={ROW - 10} rx={2} />}
                   <text className={`${styles.name} ${picked ? styles.pickedName : ""}`} x={5} y={index * ROW + ROW / 2} dominantBaseline="central">
                     {shownLabel}
-                  </text>
+                  </text>{" "}
                   <path className={`${styles.mark} ${selected.length > 0 && !picked ? styles.dim : ""}`} d={barPath(x(0), Math.max(end, end >= x(0) ? x(0) + 1 : end), y)} />
                   <text className={styles.value} x={end + (end >= x(0) ? 7 : -7)} y={index * ROW + ROW / 2} dominantBaseline="central" textAnchor={end >= x(0) ? "start" : "end"}>
                     {texts[index]}

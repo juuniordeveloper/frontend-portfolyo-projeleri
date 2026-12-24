@@ -131,6 +131,14 @@ describe("other formats", () => {
   });
 });
 
+describe("numbers that are not amounts", () => {
+  const lines = Array.from({ length: 30 }, (_, i) => `${i + 1},${1995 + i},${10 + i},${500 + i * 3}`);
+  it("tells row numbers and years from quantities that happen to run in order", async () => {
+    const dataset = await load(["#,Yıl,Adet,Müşteri No", ...lines].join("\n"));
+    expect(dataset.columns.map((entry) => entry.role)).toEqual(["id", "dimension", "measure", "id"]);
+  });
+});
+
 describe("rejected files", () => {
   const problem = async (content: string | Uint8Array<ArrayBuffer>) => {
     try {

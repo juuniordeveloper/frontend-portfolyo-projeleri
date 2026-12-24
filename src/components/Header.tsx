@@ -23,7 +23,7 @@ export function Header({ children }: { children?: ReactNode }) {
       <div className={styles.tools}>
         <div className={ui.segments} role="group" aria-label={t.header.language}>
           {LANGUAGES.map((option) => (
-            <button key={option} type="button" lang={option} aria-pressed={option === language} aria-label={messages[option].name} onClick={() => setLanguage(option)}>
+            <button key={option} type="button" lang={option} aria-pressed={option === language} aria-label={`${option.toLocaleUpperCase("en")} ${messages[option].name}`} onClick={() => setLanguage(option)}>
               {option.toLocaleUpperCase("en")}
             </button>
           ))}

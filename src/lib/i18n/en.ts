@@ -175,7 +175,7 @@ export const en: Messages = {
     seriesLimited: (shown, all) => `Showing the largest ${shown} of ${all} series.`,
     partial: (label) => `${label} is not over yet, so its value may still grow.`,
     anchorNote: (date) => `Periods are counted from the last date in the file: ${date}.`,
-    filterBy: (label) => `Filter by ${label}`,
+    filterBy: (group) => `${group}, filter by this`,
   },
   headline: {
     noRows: "No rows match this question.",

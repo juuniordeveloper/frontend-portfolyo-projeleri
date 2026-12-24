@@ -184,7 +184,7 @@ export const tr = {
     seriesLimited: (shown: string, all: string) => `${all} seriden en büyük ${shown} tanesi gösteriliyor.`,
     partial: (label: string) => `${label} henüz bitmedi, değeri artabilir.`,
     anchorNote: (date: string) => `Dönemler dosyadaki son tarihe göre: ${date}.`,
-    filterBy: (label: string) => `${label} ile süz`,
+    filterBy: (group: string) => `${group}, buna göre süz`,
   },
   headline: {
     noRows: "Bu soruya uyan satır yok.",

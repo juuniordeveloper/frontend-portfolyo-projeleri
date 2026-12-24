@@ -19,7 +19,7 @@ export interface ProfileInput {
 const ID_NAME = /(?:^|[\s_\-./])(?:id|no|kod|kodu|code|uuid|guid|numara|numarasi|number|sku|barkod|barcode|tc|vkn)$/;
 const CALENDAR_NAME = /(?:^|\s)(?:yil|year|ay|month|hafta|week|gun|day|saat|hour|ceyrek|quarter)$/;
 
-export function roleOf(column: Omit<ColumnMeta, "role" | "values" | "histogram">, rows: number): ColumnRole {
+export function roleOf(column: Omit<ColumnMeta, "role" | "values" | "histogram">, rows: number, first: boolean): ColumnRole {
   const name = fold(column.name).replace(/([a-z])_/g, "$1 ");
   // camelCase and glued ids: orderId, SiparisNo.
   const idName = ID_NAME.test(name) || /[a-z](?:Id|ID|No|Kodu?)$/.test(column.name);
@@ -31,10 +31,10 @@ export function roleOf(column: Omit<ColumnMeta, "role" | "values" | "histogram">
       return "dimension";
     case "number": {
       if (!column.integer || column.unit) return "measure";
-      const sequential =
-        unique && rows > 20 && column.max !== null && column.min !== null && column.max - column.min === rows - 1;
-      if (sequential || (idName && column.distinct > 1)) return "id";
-      return CALENDAR_NAME.test(name) ? "dimension" : "measure";
+      if (CALENDAR_NAME.test(name)) return "dimension";
+      // Row numbers stand in the first column. Elsewhere an unbroken run is a coincidence.
+      const numbered = first && unique && rows > 20 && column.max !== null && column.min !== null && column.max - column.min === rows - 1;
+      return numbered || (idName && column.distinct > 1) ? "id" : "measure";
     }
     case "text":
       if (idName && column.distinct > 50) return "id";
@@ -82,7 +82,7 @@ export async function profileTable(engine: Engine, columns: readonly ProfileInpu
       min: (stats[`lo${index}`] as number | null | undefined) ?? null,
       max: (stats[`hi${index}`] as number | null | undefined) ?? null,
     };
-    const role = roleOf(base, rowCount);
+    const role = roleOf(base, rowCount, index === 0);
     result.push({
       ...base,
       role,

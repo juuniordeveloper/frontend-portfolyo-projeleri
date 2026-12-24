@@ -121,11 +121,11 @@ add("isi haritasi, heatmap, heat map", { type: "chart", chart: "heatmap" });
 add("tablo, tablosu, tablo olarak, table, as a table, liste, listesi", { type: "chart", chart: "table" });
 
 add(
-  "satis, sat, satmis, satti, satilmis, satildi, satilan, satan, satiyor, satiliyor, kazandi, kazanmis, kazandirmis, kazandiran, getirmis, getiren, sales, sell, selling, sold, sells, earn, earned",
+  "satis, sat, satmis, satti, satilmis, satildi, satilan, satan, satiyor, satiliyor, sattik, satmisiz, satiyoruz, sattim, satmisim, satiyorum, satilir, satar, kazandik, kazanmisiz, kazaniyoruz, kazandim, kazandi, kazanmis, kazandirmis, kazandiran, getirmis, getiren, sales, sell, selling, sold, sells, earn, earned",
   { type: "sales" },
 );
 add(
-  "siparis, siparisler, satir, kayit, islem, kiralama, kiralaniyor, kiralanmis, kiralandi, surus, yogunluk, yolculuk, order, orders, row, record, transaction, ride, rides, trip, rental, entry, entries",
+  "siparis, siparisler, satir, kayit, islem, kiralama, kiralaniyor, kiralanmis, kiralandi, surus, yogunluk, yogun, yogunuz, kalabalik, hareketli, yolculuk, busy, order, orders, row, record, transaction, ride, rides, trip, rental, entry, entries",
   { type: "rows" },
 );
 add("ne, neyi, what", { type: "what" });
@@ -134,7 +134,7 @@ add("nerede, nereden, nereye, where", { type: "where" });
 
 add(
   `ve, ile, icin, sepet, yontem, durum, bisiklet, bike, bikes, bicycle, method, de, da, ki, mi, mu, bir, bu, su, o, olan, olarak, var, vardi, goster, gosterir, listele, ver, bana, bul, hesapla, karsilastir,
-   karsilastirma, nedir, neler, nasil, kadar, olmus, oldu, oluyor, yapilmis, yapildi, yapiliyor, yapilan, gelmis, geldi, geliyor, gelen, verilmis, verildi,
+   karsilastirma, nedir, neler, nasil, kadar, olmus, oldu, oluyor, yapilmis, yapildi, yapiliyor, yapilan, yaptik, yapmisiz, yapiyoruz, aldik, almisiz, aliyoruz, gelmis, geldi, geliyor, gelen, verilmis, verildi,
    veriliyor, verilen, alinmis, alindi, alinan, alan, edilmis, edildi, edilen, gore, gun icinde, tum, butun, hepsi, genel, grafik, grafigi, deger, degeri,
    ya, veya, ama, sadece, yalnizca, en, daha, cok, siralama, sirala, siralamasi, kacta, icinde, boyunca, itibariyla, adet, tane, tl, lira, dakika, km, ait,
    suruyor, surmus, surer, tutuyor, tutmus, yapan, veren, kullanan, kullanilan, kullanilmis, tercih edilen, tercih, edilen, popular, populer,

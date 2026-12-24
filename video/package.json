@@ -1,0 +1,15 @@
+{
+  "name": "dokum-video",
+  "private": true,
+  "type": "module",
+  "description": "The three social media films for Döküm, drawn frame by frame from code.",
+  "scripts": {
+    "frames": "node render.mjs kareler && node render.mjs formul && node render.mjs formul --feed --from 6 --to 8 && node render.mjs toplanti",
+    "finish": "node finish.mjs",
+    "build": "npm run frames && npm run finish"
+  },
+  "dependencies": {
+    "@fontsource-variable/doto": "5.3.1",
+    "esbuild": "0.28.2"
+  }
+}

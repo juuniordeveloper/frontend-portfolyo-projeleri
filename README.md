@@ -82,6 +82,10 @@ To switch Claude on, add these to the project and deploy again:
 
 Any other host that runs Node.js works too: set `SITE_URL`, then `npm run build` and `npm start`. Serve it over HTTPS (the engine is sent compressed with Brotli, which browsers accept only there) and put it behind a proxy that sets `X-Forwarded-For`, because the limits per visitor rely on it.
 
+## The films
+
+Three short films for social media, also made from code, are in [`video`](video/README.md): how they are drawn, how the sound is tied to the picture, and how to render them.
+
 ## Security
 
 - The page may only talk to its own server: `connect-src 'self'`, with a new script nonce for every response. The worker that holds the data has its own, stricter policy.

@@ -1,0 +1,56 @@
+@import "@fontsource-variable/mona-sans/wdth.css";
+@import "@fontsource-variable/doto/index.css";
+
+/* The site's own colours. */
+:root {
+  --desk: #f1f7f2;
+  --sheet: #ffffff;
+  --band: #dff0e4;
+  --band-soft: #edf6ef;
+  --line: #c4d9ca;
+  --ink: #14301f;
+  --ink-2: #4a6456;
+  --green: #0b7a4b;
+  --marker: #ffe04a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #fff;
+  font-family: "Mona Sans Variable", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+#stage * {
+  position: absolute;
+}
+
+#stage span,
+#stage b {
+  position: relative;
+  display: inline-block;
+}
+
+.big {
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
